@@ -1,0 +1,8 @@
+{
+  "name": "fiches",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Fiches virtuali per giochi di carte, ognuno dal suo telefono",
+  "scripts": { "start": "node server.js", "test": "node --test" },
+  "engines": { "node": ">=20" }
+}

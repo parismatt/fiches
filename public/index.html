@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Fiches</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Fiches virtuali per giocare a carte, ognuno dal suo telefono.">
+<meta name="theme-color" content="#5a1022">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Fiches">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/icon-180.png">
+<link rel="icon" href="/icon-180.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chivo:wght@400;600;900&display=swap">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<main id="home" hidden>
+  <div class="hero" aria-hidden="true"><i class="chip c0"></i><i class="chip c1"></i><i class="chip c2"></i></div>
+  <h1>Fiches</h1>
+  <p>Le fiches del tavolo, sul telefono di ognuno.</p>
+  <button id="resume" class="gold" hidden></button>
+  <form id="joinForm">
+    <h2>Siediti a un tavolo</h2>
+    <label>Codice del tavolo <input id="joinCode" maxlength="5" autocapitalize="characters" autocomplete="off" spellcheck="false" required></label>
+    <label>Il tuo nome <input id="joinName" maxlength="20" autocomplete="nickname" required></label>
+    <button class="gold">Entra</button>
+  </form>
+  <button id="showNew" class="ghost">Apri un nuovo tavolo</button>
+  <form id="newForm" hidden>
+    <h2>Nuovo tavolo</h2>
+    <label>Il tuo nome <input id="newPlayer" maxlength="20" autocomplete="nickname" required></label>
+    <label>Nome del tavolo <input id="newTable" maxlength="30" value="Tavolo di casa" required></label>
+    <label>Fiches iniziali a testa <input id="newStart" type="number" inputmode="numeric" min="1" max="1000000000" value="1000" required></label>
+    <button class="gold">Apri il tavolo</button>
+    <p class="small">Chi apre il tavolo fa il cassiere: assegna i piatti e vende le ricariche.</p>
+  </form>
+  <p class="small">Le fiches non hanno valore: l’app tiene solo il conto e non muove denaro.</p>
+</main>
+
+<div id="game" hidden>
+  <header>
+    <button id="leave" class="ghost" aria-label="Torna all’inizio">‹</button>
+    <div><b id="tName"></b><span id="tInfo"></span></div>
+    <button id="invite" class="ghost">Invita</button>
+  </header>
+  <p id="offline" role="status" hidden>Connessione persa, sto riprovando…</p>
+  <nav role="tablist">
+    <button role="tab" data-tab="play">Tavolo</button><button role="tab" data-tab="rounds">Giocate</button><button role="tab" data-tab="sums">Conti</button><button role="tab" data-tab="log">Storia</button>
+  </nav>
+  <section id="play">
+    <div class="pot"><span>Piatto</span><strong id="pot"></strong><div id="stack" aria-hidden="true"></div>
+      <div id="hostBar" class="row" hidden>
+        <button id="award" class="gold">Assegna il piatto</button><button id="ante">Invito</button><button id="undo">Annulla</button><button id="next">Nuova giocata</button>
+      </div>
+    </div>
+    <ul id="players"></ul>
+  </section>
+  <section id="rounds" hidden><div class="figs"><p><span>Totale giocato</span><strong id="staked"></strong></p><p><span>Giocate chiuse</span><strong id="roundCount"></strong></p></div>
+    <div id="roundList"></div><button id="allRounds" class="ghost" hidden>Mostra tutte le giocate</button></section>
+  <section id="sums" hidden><h2>Vincite e perdite</h2><ul id="nets"></ul><h2>Per pareggiare</h2><div id="settle"></div></section>
+  <section id="log" hidden><h2>Cosa è successo</h2><ol id="events"></ol></section>
+  <footer id="dock">
+    <div class="mine"><span>Hai <b id="balance"></b></span><input id="amount" type="text" inputmode="numeric" pattern="[0-9]*" placeholder="0" aria-label="Quanto punti" autocomplete="off"><button id="clear" class="ghost">Azzera</button></div>
+    <div id="chips" class="row"></div>
+    <div class="row acts"><button id="fold">Passo</button><button id="call"></button><button id="bet" class="gold">Punta</button></div>
+  </footer>
+</div>
+
+<dialog id="dlg"><form id="dlgForm" method="dialog"></form></dialog>
+<div id="toast" role="alert" hidden></div>
+<script src="/qrcode.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>
